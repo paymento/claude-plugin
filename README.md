@@ -8,17 +8,14 @@ Agent skills that let AI coding agents integrate [Paymento](https://paymento.io)
 
 ## What's in this repository
 
-```
-skills/paymento-accept-payments/
-  SKILL.md                     # the flow, the rules that break integrations, the done checklist
-  references/api-reference.md  # endpoints, fields, envelopes, statuses
-  references/ipn-callbacks.md  # callback format, signature, retries, processing, testing
-  references/nodejs.md         # Node.js / TypeScript reference code
-  references/other-languages.md# Python, PHP and C# building blocks
-openapi.json                   # Paymento external API schema
-.claude-plugin/                # Claude plugin and marketplace manifests
-assets/logo.svg                # plugin logo
-```
+- `skills/paymento-accept-payments/SKILL.md`: the flow, the rules that break integrations, the done checklist
+- `references/api-reference.md`: endpoints, fields, envelopes, statuses
+- `references/ipn-callbacks.md`: callback format, signature, retries, processing, testing
+- `references/nodejs.md`: Node.js / TypeScript reference code
+- `references/other-languages.md`: Python, PHP and C# building blocks
+- `openapi.json`: Paymento external API schema
+- `.claude-plugin/`: Claude plugin and marketplace manifests
+- `assets/logo.svg`: plugin logo
 
 ## Data handling
 

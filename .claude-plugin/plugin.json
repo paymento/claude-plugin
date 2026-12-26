@@ -1,7 +1,8 @@
 {
   "name": "paymento",
   "displayName": "Paymento",
-  "version": "1.0.1",
+  "version": "1.0.2",
+  "icon": "./assets/logo.png",
   "description": "Accept crypto payments with Paymento, a non-custodial gateway: payment requests, signed IPN callbacks, verification and order fulfilment, done right.",
   "author": {
     "name": "Paymento",

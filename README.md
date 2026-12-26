@@ -14,7 +14,6 @@ Agent skills that let AI coding agents integrate [Paymento](https://paymento.io)
 - `references/nodejs.md`: Node.js / TypeScript reference code
 - `references/other-languages.md`: Python, PHP and C# building blocks
 - `openapi.json`: Paymento external API schema
-- `.claude-plugin/`: Claude plugin and marketplace manifests
 - `assets/logo.svg`: plugin logo
 
 ## Data handling

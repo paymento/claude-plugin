@@ -25,7 +25,7 @@ A server-to-server request to the store's IPN URL whenever the order status chan
 Framework notes:
 - Express: `express.raw({ type: "application/json" })` on the IPN route only.
 - Next.js App Router: `await request.text()` (or `arrayBuffer()`), check, then `JSON.parse`.
-- Laravel / PHP: `$request->getContent()` or `file_get_contents('php://input')`.
+- Laravel / PHP: `request()->getContent()`, or in plain PHP the raw input stream.
 - Django: `request.body`; Flask: `request.get_data()`.
 - ASP.NET Core: enable buffering and read `Request.Body` before model binding.
 

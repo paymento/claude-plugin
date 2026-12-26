@@ -95,4 +95,4 @@ Keep the code in the project's existing style and layers: an API client module, 
 
 - API documentation: <https://docs.paymento.io/api-documentation/api-overview>
 - Documentation index for agents: <https://docs.paymento.io/llms.txt>
-- OpenAPI schema: [openapi.json](https://github.com/paymento/ai/blob/main/openapi.json)
+- OpenAPI schema: [openapi.json](../../openapi.json)

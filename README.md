@@ -1,4 +1,4 @@
-# Paymento for AI agents
+# Paymento plugin for Claude
 
 Agent skills that let AI coding agents integrate [Paymento](https://paymento.io), a non-custodial crypto payment gateway, into any website or app. Customers pay from their wallet straight to the merchant's wallet; Paymento never holds the funds.
 
@@ -6,36 +6,11 @@ Agent skills that let AI coding agents integrate [Paymento](https://paymento.io)
 | --- | --- |
 | [`paymento-accept-payments`](skills/paymento-accept-payments/SKILL.md) | Integrates Paymento checkout into a backend: payment requests, the gateway redirect, signed IPN callbacks, verification and safe order fulfilment. Node.js reference code (tested), plus Python, PHP and C# building blocks. |
 
-## Install
+## Get it
 
-**Claude Code**
-
-```bash
-/plugin install paymento --marketplace paymento/ai
-```
-
-or, from a shell:
-
-```bash
-claude plugin marketplace add paymento/ai
-claude plugin install paymento@paymento
-```
-
-**Codex**
-
-```bash
-codex plugin marketplace add paymento/ai
-```
-
-then install **Paymento** from the Plugins directory.
-
-**Cursor, OpenCode and 75+ other agents** ([skills CLI](https://skills.sh))
-
-```bash
-npx skills add paymento/ai
-```
-
-**Any other agent**: point it at [`skills/paymento-accept-payments/SKILL.md`](skills/paymento-accept-payments/SKILL.md) and the files it links to.
+- **Claude**: add **Paymento** from the Claude plugin directory.
+- **Codex**: see the paymento/codex-plugin repository.
+- **Any other agent**: point it at [`skills/paymento-accept-payments/SKILL.md`](skills/paymento-accept-payments/SKILL.md) and the files it links to.
 
 Then ask your agent something like *"Add Paymento crypto checkout to this app"*.
 
@@ -49,15 +24,13 @@ skills/paymento-accept-payments/
   references/nodejs.md         # drop-in Node.js / TypeScript code
   references/other-languages.md# Python, PHP and C# building blocks
 openapi.json                   # Paymento external API schema
-.claude-plugin/                # Claude Code plugin and marketplace manifests
-plugin.json                    # Agent Plugins manifest (Cursor, Codex)
-.agents/plugins/               # Codex marketplace
+.claude-plugin/                # Claude plugin and marketplace manifests
 assets/logo.svg                # plugin logo
 ```
 
 ## Data handling
 
-The plugin contains an agent skill and documentation only: no MCP server, connector or hooks. It does not read, store or send personal data, and it never reads the installer's credentials.
+The plugin contains an agent skill and documentation only: no MCP server, connector or hooks. It does not read, store or send personal data, and it never reads the user's credentials.
 
 Data leaves the machine only through the code the skill writes into the merchant's app:
 
@@ -69,11 +42,7 @@ Nothing is sent to Paymento or anyone else by the plugin itself.
 
 ## Development
 
-The Node.js reference is executable documentation: the checks in the paymento/ai-tests repository extract its code blocks from this repository and run them against signed callbacks, failure cases and a concurrency race. They live there because the Claude plugin directory accepts only Markdown, JSON, YAML and images here.
-
-```bash
-claude plugin validate .
-```
+The Node.js reference is executable documentation: the checks in the paymento/ai-tests repository extract its code blocks from this repository and run them against signed callbacks, failure cases and a concurrency race.
 
 ## License
 

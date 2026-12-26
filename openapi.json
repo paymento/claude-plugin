@@ -5,7 +5,6 @@
     "description": "Paymento External APIs",
     "contact": {
       "name": "Paymento",
-      "url": "http://www.paymento.io",
       "email": "support@paymento.io"
     },
     "version": "1"
@@ -1387,12 +1386,6 @@
       }
     }
   },
-  "servers": [
-    {
-      "url": "https://api.paymento.io",
-      "description": "Production"
-    }
-  ],
   "security": [
     {
       "ApiKey": []

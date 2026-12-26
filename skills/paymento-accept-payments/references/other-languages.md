@@ -8,7 +8,7 @@ Each snippet receives the store's API key and secret key from the app's own serv
 
 ```python
 import hashlib, hmac
-import requests  # pip install requests
+import requests
 
 # config: {"api_base": "https://api.paymento.io", "api_key": ..., "ipn_secret": ...} from the app's settings
 def _headers(config: dict) -> dict:
@@ -42,62 +42,13 @@ Raw body: Django `request.body`, Flask `request.get_data()`, FastAPI `await requ
 
 ## PHP
 
-```php
-<?php
-// $config: ['api_base' => 'https://api.paymento.io', 'api_key' => ..., 'ipn_secret' => ...] from the app's settings
-function paymento_call(array $config, string $method, string $path, ?array $body = null): array {
-    $ch = curl_init($config['api_base'] . $path);
-    curl_setopt_array($ch, [
-        CURLOPT_CUSTOMREQUEST  => $method,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT        => 30,
-        CURLOPT_HTTPHEADER     => ['Api-Key: ' . $config['api_key'], 'Content-Type: application/json', 'Accept: application/json'],
-        CURLOPT_POSTFIELDS     => $body === null ? null : json_encode($body),
-    ]);
-    $raw = curl_exec($ch);
-    $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
-    if ($raw === false || $status >= 400) {
-        throw new RuntimeException("PAYMENTO_HTTP_$status");
-    }
-    return json_decode($raw, true);
-}
+Port the Python block above; the structure and rules are identical. PHP specifics:
 
-function paymento_create_payment(array $config, string $orderId, string $amount, string $currency, string $returnUrl): string {
-    $res = paymento_call($config, 'POST', '/v1/payment/request', [
-        'fiatAmount' => $amount, 'fiatCurrency' => $currency, 'returnUrl' => $returnUrl, 'orderId' => $orderId,
-    ]);
-    if (empty($res['success']) || trim((string) $res['body']) === '') { // refusals are HTTP 200
-        throw new RuntimeException('PAYMENTO_REQUEST_FAILED: ' . $res['message']);
-    }
-    return trim($res['body']);
-}
-
-function paymento_verify(array $config, string $token): array {
-    $res = paymento_call($config, 'POST', '/v1/payment/verify', ['token' => $token]);
-    if (empty($res['body']['token'])) { // "Invalid Token"; success=false alone is normal
-        throw new RuntimeException('PAYMENTO_VERIFY_FAILED: ' . $res['message']);
-    }
-    return $res['body']; // branch on $body['orderStatus']
-}
-
-function paymento_signature_valid(string $rawBody, ?string $signature, string $ipnSecret): bool {
-    if ($signature === null || trim($signature) === '') {
-        return false;
-    }
-    $expected = strtoupper(hash_hmac('sha256', $rawBody, $ipnSecret));
-    return hash_equals($expected, strtoupper(trim($signature)));
-}
-
-// IPN route (plain PHP). Laravel: $request->getContent() and $request->header('X-HMAC-SHA256-Signature').
-$raw = file_get_contents('php://input');
-if (!paymento_signature_valid($raw, $_SERVER['HTTP_X_HMAC_SHA256_SIGNATURE'] ?? null, $config['ipn_secret'])) {
-    http_response_code(401);
-    exit;
-}
-$token = json_decode($raw, true)['Token'];
-// store a new inbox row for $token, then process it under a lock (see nodejs.md); answer 200 once stored
-```
+- **HTTP calls**: use the client the app already has (Guzzle, Laravel's `Http` facade, WordPress `wp_remote_post`). Send the `Api-Key` and `Accept: application/json` headers and a JSON body.
+- **Refusals are HTTP 200**: after a payment request, check `success` and a non-empty `body` before using the token. After verify, a missing `body.token` means "Invalid Token"; `success` false alone is normal.
+- **Signature**: `strtoupper(hash_hmac('sha256', rawBody, ipnSecret))`, compared to the uppercased, trimmed `X-HMAC-SHA256-Signature` header with `hash_equals`. Reject a missing or empty header.
+- **Raw body**: Laravel `request()->getContent()`; in plain PHP read the raw input stream before anything parses it. Never rebuild the body from decoded JSON.
+- **Route**: answer `401` on a bad signature, store a new inbox row for the callback's `Token`, answer `200` once stored, then verify and update the order under a lock (see [nodejs.md](nodejs.md)).
 
 ## C# (.NET)
 
@@ -123,7 +74,7 @@ public sealed class PaymentoClient(HttpClient http)  // BaseAddress https://api.
         var res = await PostAsync("/v1/payment/request", new { fiatAmount = amount, fiatCurrency = currency, returnUrl, orderId });
         var token = res.GetProperty("body").GetString()?.Trim();
         if (!res.GetProperty("success").GetBoolean() || string.IsNullOrEmpty(token))  // refusals are HTTP 200
-            throw new InvalidOperationException($"PAYMENTO_REQUEST_FAILED: {res.GetProperty("message").GetString()}");
+            throw new InvalidOperationException("PAYMENTO_REQUEST_FAILED: " + res.GetProperty("message").GetString());
         return token;
     }
 
@@ -132,7 +83,7 @@ public sealed class PaymentoClient(HttpClient http)  // BaseAddress https://api.
         var res = await PostAsync("/v1/payment/verify", new { token });
         var body = res.GetProperty("body");
         if (string.IsNullOrEmpty(body.GetProperty("token").GetString()))  // "Invalid Token"; success=false alone is normal
-            throw new InvalidOperationException($"PAYMENTO_VERIFY_FAILED: {res.GetProperty("message").GetString()}");
+            throw new InvalidOperationException("PAYMENTO_VERIFY_FAILED: " + res.GetProperty("message").GetString());
         return body;  // branch on body.GetProperty("orderStatus").GetInt32()
     }
 

@@ -55,7 +55,7 @@ export type VerifyResponse = {
 
 ```ts
 async function call<T>(path:string, init:RequestInit):Promise<Envelope<T>>{
-  const r = await fetch(`${paymentoConfig.apiBase}${path}`, {
+  const r = await fetch(paymentoConfig.apiBase + path, {
     ...init,
     headers:{
       "Api-Key": paymentoConfig.apiKey,
@@ -65,7 +65,7 @@ async function call<T>(path:string, init:RequestInit):Promise<Envelope<T>>{
     }
   });
   // 4xx here means a missing/invalid Api-Key or a malformed request.
-  if(!r.ok) throw new Error(`PAYMENTO_HTTP_${r.status}: ${await r.text()}`);
+  if(!r.ok) throw new Error('PAYMENTO_HTTP_' + r.status + ': ' + await r.text());
   return r.json() as Promise<Envelope<T>>;
 }
 
@@ -73,13 +73,13 @@ export const paymento = {
   async request(body:Record<string, unknown>):Promise<string>{
     const res = await call<string>("/v1/payment/request", {method:"POST", body:JSON.stringify(body)});
     // Business-rule failures come back as HTTP 200 with success=false.
-    if(!res.success || !res.body?.trim()) throw new Error(`PAYMENTO_REQUEST_FAILED: ${res.message}`);
+    if(!res.success || !res.body?.trim()) throw new Error('PAYMENTO_REQUEST_FAILED: ' + res.message);
     return res.body.trim();
   },
   async verify(token:string):Promise<VerifyResponse>{
     const res = await call<VerifyResponse>("/v1/payment/verify", {method:"POST", body:JSON.stringify({ token })});
     // success=false is normal for every status except Approve; only an empty token means "Invalid Token".
-    if(!res.body?.token) throw new Error(`PAYMENTO_VERIFY_FAILED: ${res.message}`);
+    if(!res.body?.token) throw new Error('PAYMENTO_VERIFY_FAILED: ' + res.message);
     return res.body;
   },
   setSettings: (ipnUrl:string) =>
@@ -101,7 +101,7 @@ export async function createGatewayUrl(input:{orderId:string; amount:string; cur
     riskSpeed: 0,
   });
   await Orders.savePaymentoToken(input.orderId, token);   // the return page and reconciliation look orders up by token
-  return `https://pay.paymento.io/${encodeURIComponent(token)}`;
+  return 'https://pay.paymento.io/' + encodeURIComponent(token);
 }
 ```
 

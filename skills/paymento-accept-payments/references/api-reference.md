@@ -100,4 +100,4 @@ Only `Pending` orders time out; an order that has received something (`2`, `3`) 
 | `GET /v1/languages` | Gateway languages: `[{ name, displayName, culture }]` |
 | `GET /v1/ping`, `GET /v1/ping/merchant` | Health, and whether the API key's store is active |
 
-The full schema is in [openapi.json](https://github.com/paymento/ai/blob/main/openapi.json).
+The full schema is in [openapi.json](../../../openapi.json).

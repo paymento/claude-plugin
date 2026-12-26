@@ -6,13 +6,9 @@ Agent skills that let AI coding agents integrate [Paymento](https://paymento.io)
 | --- | --- |
 | [`paymento-accept-payments`](skills/paymento-accept-payments/SKILL.md) | Integrates Paymento checkout into a backend: payment requests, the gateway redirect, signed IPN callbacks, verification and safe order fulfilment. Node.js reference code (tested), plus Python, PHP and C# building blocks. |
 
-## Get it
+## Use it
 
-- **Claude**: add **Paymento** from the Claude plugin directory.
-- **Codex**: see the paymento/codex-plugin repository.
-- **Any other agent**: point it at [`skills/paymento-accept-payments/SKILL.md`](skills/paymento-accept-payments/SKILL.md) and the files it links to.
-
-Then ask your agent something like *"Add Paymento crypto checkout to this app"*.
+Ask your agent something like *"Add Paymento crypto checkout to this app"*.
 
 ## What's in this repository
 

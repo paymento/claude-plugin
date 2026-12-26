@@ -6,10 +6,6 @@ Agent skills that let AI coding agents integrate [Paymento](https://paymento.io)
 | --- | --- |
 | [`paymento-accept-payments`](skills/paymento-accept-payments/SKILL.md) | Integrates Paymento checkout into a backend: payment requests, the gateway redirect, signed IPN callbacks, verification and safe order fulfilment. Node.js reference code (tested), plus Python, PHP and C# building blocks. |
 
-## Use it
-
-Ask your agent something like *"Add Paymento crypto checkout to this app"*.
-
 ## What's in this repository
 
 ```
@@ -17,7 +13,7 @@ skills/paymento-accept-payments/
   SKILL.md                     # the flow, the rules that break integrations, the done checklist
   references/api-reference.md  # endpoints, fields, envelopes, statuses
   references/ipn-callbacks.md  # callback format, signature, retries, processing, testing
-  references/nodejs.md         # drop-in Node.js / TypeScript code
+  references/nodejs.md         # Node.js / TypeScript reference code
   references/other-languages.md# Python, PHP and C# building blocks
 openapi.json                   # Paymento external API schema
 .claude-plugin/                # Claude plugin and marketplace manifests
@@ -32,7 +28,7 @@ Data leaves the machine only through the code the skill writes into the merchant
 
 | What | Sends to | Data |
 | --- | --- | --- |
-| The integration code the skill writes into the merchant's app, at the app's runtime | `https://api.paymento.io` (Paymento's API) | Payment requests and verifications, authenticated with the API key the merchant adds to their app's configuration |
+| The integration code the skill writes into the merchant's app, at the app's runtime | `https://api.paymento.io` (Paymento's API) | Payment requests and verifications, authenticated with the merchant's own API key |
 
 Nothing is sent to Paymento or anyone else by the plugin itself.
 
@@ -42,7 +38,7 @@ The Node.js reference is executable documentation: the checks in the paymento/ai
 
 ## License
 
-[MIT](LICENSE), Copyright (c) 2026 Prokey Technologies Inc. Copy the snippets into your own code freely.
+[MIT](LICENSE), Copyright (c) 2026 Prokey Technologies Inc.
 
 Paymento and the Paymento logo are trademarks of Prokey Technologies Inc. This license does not grant rights to use them.
 
